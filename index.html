@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<!-- Création de l'en-tête -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webmap Finistère - Matthieu GOUBERT</title>
+    
+    <!-- Importation des fichiers css -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<!-- Création du corps de texte -->
+<body>
+
+    <div id="wrapper">
+        
+        <!-- Création de la barre latérale -->
+        <div id="sidebar">
+            <h2>Légende</h2>
+            <hr>
+            
+            <!-- Création du boutton de retour à la vue initiale -->
+            <div class="sidebar-content">
+                <button id="home-button" title="Retour à la vue initiale">Vue initiale</button>
+                
+                <hr>
+                
+                <div id="legend">
+                    
+                    <!-- Séction légende - occupation du sol -->
+                    <div class="legend-section">
+                        <h4>Occupation du sol</h4>
+                        <div class="legend-item"><span class="color-box" style="background: #78ab46;"></span> Herbe </div>
+                        <div class="legend-item"><span class="color-box" style="background: #b3a369;"></span> Landes </div>
+                        <div class="legend-item"><span class="color-box" style="background: #1b4d3e;"></span> Forêts </div>
+
+                        <!-- Control - curseur d'opacité -->
+                        <div id="opacity-control-sidebar">
+                            <label for="slider">Opacité de la classification</label>
+                            <input id="slider" type="range" min="0" max="1" step="0.1" value="0.7">
+                        </div>
+                    </div>
+
+                    <!-- Séction légende - bâtiments -->
+                    <div class="legend-section">
+                        <h4>Bâtiments</h4>
+                        <div class="dynamic-legend">
+                            <img src="legende_batiments.png" alt="Légende Bâtiments">
+                        </div>
+                    </div>
+
+                    <!-- Séction légende - routes -->
+                    <div class="legend-section">
+                        <h4>Tronçons de route</h4>
+                        <div class="dynamic-legend">
+                            <img src="legende_routes.png" alt="Légende Routes">
+                        </div>
+                    </div>
+
+                    <!-- Séction légende - communes -->
+                    <div class="legend-section">
+                        <h4>Administratif</h4>
+                        <div class="legend-item">
+                            <span class="boundary-box" style="border: 2px solid #800080;"></span> Limites communales
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Séction informations complémentaires -->
+                <hr>
+                <h3>Informations</h3>
+                <p><strong>Zone :</strong> Finistère (29)</p>
+                <p><strong>Méthode :</strong> Classification supervisée (Random Forest)</p>
+                
+                <hr>
+            </div>
+        </div>
+
+        <!-- Création de la webmap -->
+        <div id="map"></div>
+
+    </div>
+
+    <!-- Importation des fichiers javascript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

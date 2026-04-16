@@ -1,0 +1,168 @@
+/* --- CONFIGURATION GÉNÉRALE ET RÉINITIALISATION --- */
+
+/* Définit la base de la page : occupe 100% de l'écran et supprime les marges par défaut */
+body, html { 
+    margin: 0; 
+    padding: 0; 
+    height: 100%; 
+    width: 100%;
+    overflow: hidden; /* Désactive le scroll de la page pour une application web plein écran */
+}
+
+
+
+/* --- STRUCTURE ET MISE EN PAGE PRINCIPALE --- */
+
+/* Utilise Flexbox pour placer la barre latérale et la carte côte à côte sur toute la hauteur */
+#wrapper {
+    display: flex; 
+    width: 100%;
+    height: 100vh;
+}
+
+/* Définit le panneau latéral : largeur fixe de 300px avec scroll interne pour le contenu long */
+#sidebar {
+    width: 300px; 
+    height: 100%;
+    background: #f8f9fa;
+    border-right: 2px solid #ddd;
+    padding: 20px;
+    box-sizing: border-box; /* Intègre le padding dans le calcul de la largeur totale */
+    overflow-y: auto; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    z-index: 1001; /* Assure que la sidebar reste au-dessus des couches de la carte */
+}
+
+/* La carte occupe tout l'espace restant (flex: 1) à droite de la sidebar */
+#map { 
+    flex: 1; 
+    height: 100%; 
+    z-index: 1;
+}
+
+
+
+/* --- TYPOGRAPHIE ET TITRES --- */
+
+/* Style du titre principal de la sidebar (Hiérarchie visuelle) */
+h2 { color: #2c3e50; font-size: 1.5em; margin-top: 0; }
+/* Style des sous-titres de sections dans le panneau latéral */
+h3 { color: #34495e; font-size: 1.1em; margin-top: 20px; }
+
+
+
+/* --- ÉLÉMENTS DE LA LÉGENDE --- */
+
+/* Aligne l'icône et le texte de chaque entrée de légende sur une seule ligne */
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+/* Empêche les images de légende GeoServer de déborder de la sidebar */
+.legend-item img {
+    max-width: 100%; 
+    height: auto;
+}
+
+/* Crée les carrés de couleur pour la légende de l'Occupation du sol (Raster) */
+.color-box {
+    display: inline-block; 
+    width: 15px;
+    height: 15px;
+    margin-right: 10px;
+    border: 1px solid #333; /* Bordure fine pour distinguer les couleurs très claires */
+    vertical-align: middle;
+}
+
+/* Crée le symbole vide avec bordure pour les limites communales (Vecteur) */
+.boundary-box {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    margin-right: 10px;
+    background-color: transparent; 
+    vertical-align: middle;
+}
+
+
+
+/* --- COMPOSANTS INTERACTIFS --- */
+
+/* Style du bouton de recentrage : largeur totale et curseur interactif */
+#home-button {
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%; 
+    height: 35px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    transition: background 0.3s; /* Animation fluide au survol */
+}
+
+/* Effet visuel au passage de la souris sur le bouton Accueil */
+#home-button:hover {
+    background-color: #e9ecef;
+}
+
+
+
+/* --- OVERLAYS ET ÉLÉMENTS SUR LA CARTE --- */
+
+/* Style des titres informatifs flottants par-dessus la carte */
+.info-title {
+    padding: 10px 15px;
+    font-family: Arial, sans-serif;
+    background: rgba(255, 255, 255, 0.9); /* Fond semi-transparent */
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    border-radius: 5px;
+    text-align: center;
+}
+
+/* Style spécifique du texte dans le bloc de titre flottant */
+.info-title h4 { margin: 0 0 5px; color: #333; font-size: 16px; }
+.info-title p { margin: 0; color: #666; font-size: 11px; font-style: italic; }
+
+/* Bloc des sources de données (Attribution personnalisée) en bas de carte */
+.custom-sources {
+    background: rgba(255, 255, 255, 0.8); 
+    padding: 6px 10px;
+    margin-bottom: 10px !important; 
+    margin-left: 10px !important;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font-size: 11px;
+    color: #333;
+    line-height: 1.4;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.2);
+}
+
+
+
+/* --- AJUSTEMENTS FINAUX DES SECTIONS --- */
+
+/* Espace entre les différentes thématiques de la légende */
+.legend-section {
+    margin-top: 15px;
+}
+
+/* Style des petits titres propres à chaque couche thématique */
+.legend-section h4 {
+    margin-bottom: 8px;
+    font-size: 0.9em;
+    color: #555;
+}
+
+/* Conteneur pour les images récupérées via GetLegendGraphic ou captures d'écran */
+.dynamic-legend img {
+    display: block;
+    margin: 5px 0;
+    max-width: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 4px;
+}
